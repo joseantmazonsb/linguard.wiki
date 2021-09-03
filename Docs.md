@@ -1,4 +1,4 @@
-### Arguments
+# Arguments
 
 The following table describes every argument accepted by Linguard:
 
@@ -8,7 +8,7 @@ The following table describes every argument accepted by Linguard:
 | *-h* \| *--help* | Optional | Display Linguard's CLI help and exit |
 | *--debug* | Optional | Start the Flask backend in debug mode | Default value is `False`
 
-### Configuration
+# Configuration
 
 Two sample configuration files are provided, `uwsgi.sample.yaml` and `linguard.sample.yaml`, although the most interesting one is the second, since the first only contains options for a third party software, 
 [UWSGI](https://uwsgi-docs.readthedocs.io/en/latest/).
@@ -19,7 +19,7 @@ For now on, we will only discuss Linguard's configuration values. Although the f
 contains every possible option, the following tables explain each one of them and detail
 all possible values.
 
-#### Logging configuration
+## Logging configuration
 
 These options must be specified inside a `logger` node.
 
@@ -29,7 +29,7 @@ These options must be specified inside a `logger` node.
 | _logfile_ | Path to the file used to write log messages | `null`, `path/to/logfile` | `null`
 | _overwrite_ | Whether to overwrite the log file when the application starts or not | `true`, `false` | `false`
 
-#### Web configuration
+## Web configuration
 
 These options must be specified inside a `web` node.
 
@@ -41,11 +41,11 @@ These options must be specified inside a `web` node.
 | _secret_key_ | Key used to secure the authentication process | A 32 characters long string | A random 32 characters long string
 | _credentials_file_ | Encrypted file containing the administrator's credentials | `path/to/file` | A `credentials.yaml` file located in the directory from which Linguard was launched
 
-#### Linguard configuration
+## Linguard configuration
 
 These options must be specified inside a `linguard` node.
 
-##### Global options
+### Global options
 
 | Option | Explanation | Values | Notes |
 |---|---|---|---|
@@ -56,7 +56,7 @@ These options must be specified inside a `linguard` node.
 | _interfaces_folder_ | Path to the directory where the interfaces' configuration files will be placed. | `path/to/folder` | It should be somewhere you will remember, like `/var/www/linguard/interfaces`
 | _iptables_bin_ | Path to the iptables binary file (`iptables`) | `path/to/file` | If not specified, it will be retrieved using the `whereis` command
 
-##### Interface configuration
+### Interface configuration
 
 These options must be specified inside an `interface` node.
 
@@ -75,7 +75,7 @@ These options must be specified inside an `interface` node.
 | _public_key_ | Public key used to authenticate the interface | A valid private key generated via `wg` |
 | _uuid_ | Unique identifier | A valid Version 4 UUID |
 
-##### Peer configuration
+### Peer configuration
 
 These options must be specified inside a `peer` node.
 
@@ -90,13 +90,13 @@ These options must be specified inside a `peer` node.
 | _public_key_ | Public key used to authenticate the peer | A valid private key generated via `wg` |
 | _uuid_ | Unique identifier. | A valid Version 4 UUID |
 
-### Security
+# Security
 
 Although Linguard stores users' credentials encrypted, it does not implement end-to-end encryption and instead, it relays on TLS to secure the communication between the user and the server.
 This means you should definitely use a reverse proxy to access Linguard. 
 To do so, I provide a simple template for Apache and Nginx, two of the most popular web servers around.
 
-#### Apache reverse proxy
+## Apache reverse proxy
 
 ```apache
 <VirtualHost *:443>
@@ -116,7 +116,7 @@ To do so, I provide a simple template for Apache and Nginx, two of the most popu
 </VirtualHost>
 ```
 
-#### Nginx reverse proxy
+## Nginx reverse proxy
 
 ```nginx
 server {

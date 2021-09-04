@@ -13,7 +13,8 @@ The following table describes every argument accepted by Linguard:
 Two sample configuration files are provided, `uwsgi.sample.yaml` and `linguard.sample.yaml`, although the most interesting one is the second, since the first only contains options for a third party software, 
 [UWSGI](https://uwsgi-docs.readthedocs.io/en/latest/).
 
-Nonetheless, it is worth noting that the path to the Linguard's configuration file needs to be provided through uwsgi's configuration, using the field `pyargv`.
+Nonetheless, it is worth noting that the path to the Linguard's configuration file needs to be provided through uwsgi's configuration, using the field `pyargv`. Moreover, to edit the port and/or the interface in which the web server is running you will need to edit the field `http-socket` of uwsgi's configuration file.
+
 
 For now on, we will only discuss Linguard's configuration values. Although the file `linguard.sample.yaml`
 contains every possible option, the following tables explain each one of them and detail
@@ -35,8 +36,6 @@ These options must be specified inside a `web` node.
 
 | Option | Explanation | Values | Default |
 |---|---|---|---|
-| _host_ | Host used by Flask to serve the application | A valid IPv4 address | `0.0.0.0` (all available interfaces)
-| _bindport_ | Port to be used by Flask to serve the application | `1-65535` | `8080`
 | _login_attempts_ | Maximum number of login attempts within 2 minutes | (almost) Any integer | `0` (unlimited attempts)
 | _secret_key_ | Key used to secure the authentication process | A 32 characters long string | A random 32 characters long string
 | _credentials_file_ | Encrypted file containing the administrator's credentials | `path/to/file` | A `credentials.yaml` file located in the directory from which Linguard was launched

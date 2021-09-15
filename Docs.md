@@ -105,7 +105,7 @@ These options must be specified inside a `peer` node.
 Although Linguard stores users' credentials encrypted, it does not implement end-to-end encryption and instead, it relays on TLS to secure the communication between the user and the server.
 This means you should never run Linguard on its own, but use the `https` option of uWSGI or set up a reverse proxy if you wish to use plain HTTP with uWSGI. Don't worry, here's how:
 
-## uWSGI with HTTP socket
+## uWSGI with HTTPS socket
 
 ```yaml
 uwsgi:

@@ -40,9 +40,20 @@ These options must be specified inside a `web` node.
 | _secret_key_ | Key used to secure the authentication process | A 32 characters long string | A random 32 characters long string
 | _credentials_file_ | Encrypted file containing the administrator's credentials | `path/to/file` | A `credentials.yaml` file located in the directory from which Linguard was launched
 
-## Linguard configuration
+## Traffic data collection configuration
 
-These options must be specified inside a `linguard` node.
+These options must be specified inside a `traffic` node.
+
+| Option | Explanation | Values | Default |
+|---|---|---|---|
+| _driver_ | Driver used to save and load traffic data. | Any driver available. You can even craft your own driver using the base class `TrafficStorageDriver`. Further information will be available through the code documentation. | The JSON driver, which stores data serialized as JSON.
+| _enabled_ | Whether the data collection is enabled or not. | `true`, `false` | `true`
+
+Linguard will only store the **amount of bytes received and transmitted** by peers, and **only if `enabled` is set to `true`**.
+
+## Wireguard configuration
+
+These options must be specified inside a `wireguard` node.
 
 ### Global options
 
@@ -92,8 +103,25 @@ These options must be specified inside a `peer` node.
 # Security
 
 Although Linguard stores users' credentials encrypted, it does not implement end-to-end encryption and instead, it relays on TLS to secure the communication between the user and the server.
-This means you should definitely use a reverse proxy to access Linguard. 
-To do so, I provide a simple template for Apache and Nginx, two of the most popular web servers around.
+This means you should never run Linguard on its own, but use the `https` option of uWSGI or set up a reverse proxy if you wish to use plain HTTP with uWSGI. Don't worry, here's how:
+
+## uWSGI with HTTP socket
+
+```yaml
+uwsgi:
+  https: 0.0.0.0:8443,foobar.crt,foobar.key # More info at https://uwsgi-docs.readthedocs.io/en/latest/HTTPS.html
+  master: true
+  enable-threads: true
+  chdir: /var/www/linguard
+  venv: venv
+  wsgi-file: linguard/__main__.py
+  pyargv: config/linguard.sample.yaml
+  need-plugin: python3
+  callable: app
+  die-on-term: true
+  chmod-socket: 660
+  vacuum: true
+```
 
 ## Apache reverse proxy
 

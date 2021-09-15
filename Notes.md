@@ -1,5 +1,3 @@
-# Changelog
-
 # Known issues
 
 ## UWSGI does not load python plugin

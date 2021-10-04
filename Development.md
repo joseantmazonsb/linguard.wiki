@@ -1,3 +1,5 @@
+# Getting started
+
 The following sections will guide you to set up the development environment of Linguard.
 
 ## Dependency management
@@ -17,6 +19,8 @@ poetry config virtualenvs.in-project true
 poetry install
 ```
 
+Finally, you'll probably want to copy and customize the file `linguard.sample.yaml`, and  you'll need to generate a `version.yaml` file and place it whenever your configuration file expects it to be. To obtain this file in the project's root folder, just run the script `gen_version_file.sh`.
+
 ## Testing
 
 [PyTest](https://docs.pytest.org/en/6.2.x) and [Coverage](https://coverage.readthedocs.io/en/coverage-5.5) are used to test Linguard and generate coverage reports, which are uploaded to [Codecov](https://about.codecov.io).
@@ -28,3 +32,13 @@ To build Linguard you may use the `build.sh` script, which automatically generat
 ## CI/CD
 
 Github Workflows are used to implement a CI/CD pipeline. When code is pushed to any branch, it will be automatically tested to ensure everything is working properly.
+
+## Common issues
+
+### I don't have a version.yaml file
+
+Run `gen_version_file.sh` and place the generated `version.yaml` whenever you need it.
+
+### Linguard is using the sample configuration file instead of my own configuration file
+
+Make sure you are running Linguard with the [proper arguments](./Docs.md). Probably you just edited your configuration file and forgot to update the arguments you're passing to Linguard.

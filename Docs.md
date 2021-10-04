@@ -94,11 +94,19 @@ These options must be specified inside a `peer` node.
 | _dns1_ | Main DNS used by the peer | A valid IPv4 address |
 | _dns2_ | Secondary DNS used by the peer | A valid IPv4 address |
 | _ipv4_address_ | IPv4 address assigned to the peer | A valid IPv4 address |
-| _name_ | The peer's name. | A character string
+| _name_ | The peer's name | A character string
 | _nat_ | Whether the peer is behind a NAT or not | `true`, `false` | Default value is `false`. If `true`, this option will enable the `PersistentKeepalive` WireGuard flag
 | _private_key_ | Private key used to authenticate the peer | A valid private key generated via `wg` | 
 | _public_key_ | Public key used to authenticate the peer | A valid private key generated via `wg` |
-| _uuid_ | Unique identifier. | A valid Version 4 UUID |
+| _uuid_ | Unique identifier | A valid Version 4 UUID |
+
+## Version configuration
+
+These options must be specified inside a `version` node.
+
+| Option | Explanation | Values | Notes |
+|---|---|---|---|
+| _filepath_ | Path to the file containing Linguard's versioning info | `path/to/file`  | Must ve a valid YAML file
 
 # Security
 
@@ -115,7 +123,7 @@ uwsgi:
   chdir: /var/www/linguard
   venv: venv
   wsgi-file: linguard/__main__.py
-  pyargv: config/linguard.sample.yaml
+  pyargv: /etc/linguard/config/linguard.sample.yaml
   need-plugin: python3
   callable: app
   die-on-term: true

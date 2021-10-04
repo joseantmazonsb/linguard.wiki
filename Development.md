@@ -1,5 +1,3 @@
-# Getting started
-
 The following sections will guide you to set up the development environment of Linguard.
 
 ## Dependency management
@@ -19,7 +17,13 @@ poetry config virtualenvs.in-project true
 poetry install
 ```
 
-Finally, you'll probably want to copy and customize the file `linguard.sample.yaml`, and  you'll need to generate a `version.yaml` file and place it whenever your configuration file expects it to be. To obtain this file in the project's root folder, just run the script `gen_version_file.sh`.
+## Configuration files
+
+You'll probably want to copy and customize the `linguard.sample.yaml` file. That's fine, but don't forget to specify the path to your custom configuration file when running Linguard.
+
+Moreover, you'll need to generate a `version.yaml` file and place it whenever your configuration file expects it to be. To obtain this file in the project's root folder, just run the script `gen_version_file.sh`.
+
+As for the `uwsgi.yaml` file, you may as well customize it, just make sure it uses the paths you want it to use.
 
 ## Testing
 
@@ -41,4 +45,4 @@ Run `gen_version_file.sh` and place the generated `version.yaml` whenever you ne
 
 ### Linguard is using the sample configuration file instead of my own configuration file
 
-Make sure you are running Linguard with the [proper arguments](./Docs.md). Probably you just edited your configuration file and forgot to update the arguments you're passing to Linguard.
+Make sure you are running Linguard with the proper arguments. Probably you just edited your configuration file and forgot to update the arguments you're passing to Linguard.

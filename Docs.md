@@ -4,7 +4,7 @@ The following table describes every argument accepted by Linguard:
 
 | Argument | Type | Explanation | Notes
 |---|---|---|---|
-| *config* | Positional | Path to the Linguard's configuration file | Must be a YAML file
+| *workdir* | Positional | Path to the Linguard's working directory. | Linguard will store here everything it needs to work.
 | *-h* \| *--help* | Optional | Display Linguard's CLI help and exit |
 | *--debug* | Optional | Start the Flask backend in debug mode | Default value is `False`
 
@@ -13,7 +13,7 @@ The following table describes every argument accepted by Linguard:
 Two sample configuration files are provided, `uwsgi.sample.yaml` and `linguard.sample.yaml`, although the most interesting one is the second, since the first only contains options for a third party software, 
 [UWSGI](https://uwsgi-docs.readthedocs.io/en/latest/).
 
-Nonetheless, it is worth noting that the path to the Linguard's configuration file needs to be provided through uwsgi's configuration, using the field `pyargv`. Moreover, to edit the port and/or the interface in which the web server is running you will need to edit the field `http-socket` of uwsgi's configuration file.
+Nonetheless, it is worth noting that the path to the Linguard's working directory (which will be used by Linguard to store stuff) needs to be provided through uwsgi's configuration, using the field `pyargv`. Moreover, to edit the port and/or the interface in which the web server is running you will need to edit the field `http-socket` of uwsgi's configuration file.
 
 
 For now on, we will only discuss Linguard's configuration values. Although the file `linguard.sample.yaml`
@@ -27,7 +27,6 @@ These options must be specified inside a `logger` node.
 | Option | Explanation | Values | Default |
 |---|---|---|---|
 | _level_ | Set the minimum level of messages to be logged | `debug`, `info`, `warning`, `error`, `fatal` | `info`
-| _logfile_ | Path to the file used to write log messages | `null`, `path/to/logfile` | `null`
 | _overwrite_ | Whether to overwrite the log file when the application starts or not | `true`, `false` | `false`
 
 ## Web configuration
@@ -38,7 +37,6 @@ These options must be specified inside a `web` node.
 |---|---|---|---|
 | _login_attempts_ | Maximum number of login attempts within 2 minutes | (almost) Any integer | `0` (unlimited attempts)
 | _secret_key_ | Key used to secure the authentication process | A 32 characters long string | A random 32 characters long string
-| _credentials_file_ | Encrypted file containing the administrator's credentials | `path/to/file` | A `credentials.yaml` file located in the directory from which Linguard was launched
 
 ## Traffic data collection configuration
 
@@ -63,7 +61,6 @@ These options must be specified inside a `wireguard` node.
 | _wg_bin_ | Path to the WireGuard binary file (`wg`) | `path/to/file` | If not specified, it will be retrieved using the `whereis` command
 | _wg_quick_bin_ | Path to the WireGuard quick binary file (`wg-quick`) | `path/to/file` | If not specified, it will be retrieved using the `whereis` command
 | _interfaces_ | Dictionary containing all interfaces of the server | A number of `interface` nodes whose keys are their own UUIDs |
-| _interfaces_folder_ | Path to the directory where the interfaces' configuration files will be placed. | `path/to/folder` | It should be somewhere you will remember, like `/var/www/linguard/interfaces`
 | _iptables_bin_ | Path to the iptables binary file (`iptables`) | `path/to/file` | If not specified, it will be retrieved using the `whereis` command
 
 ### Interface configuration
@@ -100,14 +97,6 @@ These options must be specified inside a `peer` node.
 | _public_key_ | Public key used to authenticate the peer | A valid private key generated via `wg` |
 | _uuid_ | Unique identifier | A valid Version 4 UUID |
 
-## Version configuration
-
-These options must be specified inside a `version` node.
-
-| Option | Explanation | Values | Notes |
-|---|---|---|---|
-| _filepath_ | Path to the file containing Linguard's versioning info | `path/to/file`  | Must ve a valid YAML file
-
 # Security
 
 Although Linguard stores users' credentials encrypted, it does not implement end-to-end encryption and instead, it relays on TLS to secure the communication between the user and the server.
@@ -123,7 +112,7 @@ uwsgi:
   chdir: /var/www/linguard
   venv: venv
   wsgi-file: linguard/__main__.py
-  pyargv: /etc/linguard/config/linguard.sample.yaml
+  pyargv: data
   need-plugin: python3
   callable: app
   die-on-term: true

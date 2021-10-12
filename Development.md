@@ -1,5 +1,17 @@
 The following sections will guide you to set up the development environment of Linguard.
 
+## Git flow
+
+You should never work directly on the `main` branch. This branch is only used to gather new features and bugfixes previously merged to the `dev` branch and publish them in a single package. In other words, its purpose is to release new versions of Linguard. 
+
+Hence, **the `dev` branch should always be your starting point and the target of your pull requests.**
+
+```bash
+git clone https://github.com/joseantmazonsb/linguard.git
+cd linguard
+git checkout dev
+```
+
 ## Dependency management
 
 [Poetry](https://python-poetry.org/) is used to handle packaging and dependencies. You will need to install it before getting started to code:
@@ -8,26 +20,35 @@ The following sections will guide you to set up the development environment of L
 curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py | python3 -
 ```
 
-Then, you will need to check out the repository and install the python requirements:
+Once you have checked out the repository, you'd install the python requirements this way:
 
 ```bash
-git clone https://github.com/joseantmazonsb/linguard.git
-cd linguard
 poetry config virtualenvs.in-project true
 poetry install
 ```
 
 ## Configuration files
 
-You'll probably want to copy and customize the `linguard.sample.yaml` file. That's fine, but don't forget to specify the path to your custom configuration file when running Linguard.
+Linguard has a setup assistant and does not require you to have an existing configuration file in its working directory. However, it does require that your configuration file is a valid YAML file named `linguard.yaml`.
 
-Moreover, you'll need to generate a `version.yaml` file and place it whenever your configuration file expects it to be. To obtain this file in the project's root folder, just run the script `gen_version_file.sh`.
-
-As for the `uwsgi.yaml` file, you may as well customize it, just make sure it uses the paths you want it to use.
+As for the UWSGI configuration, Linguard provides a sample file (`uwsgi.sample.yaml`) for you to play around with it. Just make sure you run UWSGI using a valid file!
 
 ## Testing
 
-[PyTest](https://docs.pytest.org/en/6.2.x) and [Coverage](https://coverage.readthedocs.io/en/coverage-5.5) are used to test Linguard and generate coverage reports, which are uploaded to [Codecov](https://about.codecov.io).
+[PyTest](https://docs.pytest.org/en/6.2.x) and [Coverage](https://coverage.readthedocs.io/en/coverage-5.5) are used to test Linguard and generate coverage reports, which are uploaded to [Codecov](https://about.codecov.io). 
+
+TDD is enforced. Make sure your code passes the existing tests and provide new ones to prove your new features/bugfixes actually work when making pull requests.
+
+All tests should be anywhere under `linguard/tests`, and you can run them all using Poetry:
+
+```
+poetry run pytest
+```
+
+You may as well generate a coverage report using poetry:
+```
+poetry run coverage report
+```
 
 ## Building
 
@@ -37,12 +58,4 @@ To build Linguard you may use the `build.sh` script, which automatically generat
 
 Github Workflows are used to implement a CI/CD pipeline. When code is pushed to any branch, it will be automatically tested to ensure everything is working properly.
 
-## Common issues
-
-### I don't have a version.yaml file
-
-Run `gen_version_file.sh` and place the generated `version.yaml` whenever you need it.
-
-### Linguard is using the sample configuration file instead of my own configuration file
-
-Make sure you are running Linguard with the proper arguments. Probably you just edited your configuration file and forgot to update the arguments you're passing to Linguard.
+**The `main` branch is used to automatically deploy new releases, and should never be the target of external pull requests.**
